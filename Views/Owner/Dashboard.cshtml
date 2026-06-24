@@ -1,0 +1,106 @@
+@model OwnerDashboardViewModel
+@{
+    ViewData["Title"] = "Panel admin";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Dashboard administrativo</h1>
+        <p class="text-muted mb-0">Control de inmuebles, rentabilidad, ocupación e ingresos.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-dark" asp-controller="Owner" asp-action="ExportarReservas">Exportar Excel</a>
+        <a class="btn btn-outline-secondary" asp-controller="Owner" asp-action="CrearAdmin">Crear admin</a>
+        <a class="btn btn-dark" asp-controller="Propiedades" asp-action="Crear">Nueva propiedad</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="metric-card">
+            <span>Total reservas</span>
+            <strong>@Model.TotalReservas</strong>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card">
+            <span>Ingresos</span>
+            <strong>$@Model.IngresosTotales.ToString("N0")</strong>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="metric-card">
+            <span>Ocupación estimada</span>
+            <strong>@Model.TasaOcupacion%</strong>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h5 mb-3">Mis inmuebles</h2>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Ubicación</th>
+                        <th>Precio noche</th>
+                        <th>Estado</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var property in Model.Properties)
+                {
+                    <tr>
+                        <td>@property.Titulo</td>
+                        <td>@property.Ubicacion</td>
+                        <td>$@property.PrecioNoche.ToString("N0")</td>
+                        <td>@(property.Activa ? "Activa" : "Inactiva")</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-dark" asp-controller="Propiedades" asp-action="Editar" asp-route-id="@property.Id">Editar</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Owner" asp-action="ExportarReservas" asp-route-propiedadId="@property.Id">Excel</a>
+                            <form asp-controller="Propiedades" asp-action="Eliminar" asp-route-id="@property.Id" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Desactivar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h2 class="h5 mb-3">Reservas recientes</h2>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Propiedad</th>
+                        <th>Huésped</th>
+                        <th>Ingreso</th>
+                        <th>Salida</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var reservation in Model.Reservations)
+                {
+                    <tr>
+                        <td>@reservation.Propiedad?.Titulo</td>
+                        <td>@reservation.Usuario?.NombreCompleto</td>
+                        <td>@reservation.FechaIngreso.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@reservation.FechaSalida.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>$@reservation.TotalPagado.ToString("N0")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

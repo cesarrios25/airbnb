@@ -1,0 +1,39 @@
+@model IEnumerable<Reservacion>
+@{
+    ViewData["Title"] = "Mis reservas";
+}
+
+<h1 class="h3 mb-4">Estado de mis reservas</h1>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Propiedad</th>
+                <th>Ingreso</th>
+                <th>Salida</th>
+                <th>Horario estándar</th>
+                <th>Total pagado</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var reservation in Model)
+        {
+            <tr>
+                <td>@reservation.Propiedad?.Titulo</td>
+                <td>@reservation.FechaIngreso.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@reservation.FechaSalida.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>14:00 - 12:00</td>
+                <td>$@reservation.TotalPagado.ToString("N0")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light border">
+        No tienes reservas todavía.
+    </div>
+}

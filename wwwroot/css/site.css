@@ -1,0 +1,60 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  background: linear-gradient(180deg, #f7f2eb 0%, #fcfbf8 45%, #ffffff 100%);
+  color: #1f2937;
+}
+
+.hero-shell {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.hero-banner {
+  background: radial-gradient(circle at top left, #ffd6a5, transparent 35%), linear-gradient(135deg, #fff7ed, #ffffff);
+  border: 1px solid #f1e4d6;
+}
+
+.property-card {
+  overflow: hidden;
+}
+
+.property-image {
+  height: 220px;
+  object-fit: cover;
+}
+
+.metric-card {
+  background: #fff;
+  border: 1px solid #ece5db;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.metric-card span {
+  display: block;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.metric-card strong {
+  font-size: 1.6rem;
+}
+
+.active-soft {
+  background: #fff7ed;
+}
+
+.field-validation-error,
+.validation-summary-errors {
+  color: #b91c1c;
+}

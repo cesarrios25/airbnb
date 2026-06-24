@@ -1,0 +1,11 @@
+@model Propiedad
+@{
+    ViewData["Title"] = "Nueva propiedad";
+}
+
+<h1 class="h3 mb-4">Publicar nuevo inmueble</h1>
+<partial name="_PropertyForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

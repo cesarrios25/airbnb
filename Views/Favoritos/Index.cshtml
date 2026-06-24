@@ -1,0 +1,37 @@
+@model IEnumerable<Favorito>
+@{
+    ViewData["Title"] = "Favoritos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Mi wishlist</h1>
+    <a asp-controller="Propiedades" asp-action="Index" class="btn btn-outline-dark">Seguir explorando</a>
+</div>
+
+<div class="row g-4">
+    @foreach (var favorite in Model)
+    {
+        var property = favorite.Propiedad!;
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="@(string.IsNullOrWhiteSpace(property.ImagenUrl) ? "https://placehold.co/900x600?text=Propiedad" : property.ImagenUrl)" class="card-img-top property-image" alt="@property.Titulo" />
+                <div class="card-body">
+                    <h2 class="h5">@property.Titulo</h2>
+                    <p class="text-muted">@property.Ubicacion</p>
+                    <p>@property.Descripcion</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>$@property.PrecioNoche.ToString("N0")/noche</strong>
+                        <a class="btn btn-dark btn-sm" asp-controller="Reservaciones" asp-action="Crear" asp-route-propiedadId="@property.Id">Reservar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light border">
+        Aún no has guardado inmuebles en favoritos.
+    </div>
+}
